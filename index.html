@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epic Games – Inicio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="header">
+        <div class="logo">
+            <img src="images__1_-removebg-preview.png" alt="Epic Games">
+        </div>
+        <nav class="menu">
+            <ul>
+                <li><a href="#">Tienda</a></li>
+                <li><a href="#">Noticias</a></li>
+                <li><a href="#">Preguntas frecuentes</a></li>
+                <li><a href="#">Ayuda</a></li>
+                <li><a href="#">Acerca de epic games</a></li>
+            </ul>
+            <div class="spacer"></div>
+            <a class="btn btn-ghost" href="#">Iniciar sesión</a>
+            <a class="btn btn-blue" href="#">Descargar</a>
+        </nav>
+        <div id="globo">
+            <img src="globe.svg" alt="Globo">
+        </div>
+    </div>
+</header>
+<main>
+    <section class="epic-hero" aria-label="Juegos destacados de Epic Games">
+        <button class="carousel-arrow carousel-arrow-left" type="button" aria-label="Anterior"><span>‹</span></button>
+        <article class="featured-card featured-unreal">
+            <div class="featured-shade"></div>
+            <h2>UNREAL<br>ENGINE</h2>
+        </article>
+        <article class="featured-card featured-fortnite">
+            <div class="featured-shade"></div>
+            <h2>FORTNITE</h2>
+        </article>
+        <article class="featured-card featured-rocket">
+            <div class="featured-shade"></div>
+            <h2>ROCKET<br>LEAGUE</h2>
+        </article>
+        <button class="carousel-arrow carousel-arrow-right" type="button" aria-label="Siguiente"><span>›</span></button>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-brand">
+        <img src="images__1_-removebg-preview.png" alt="Epic Games">
+    </div>
+    <div class="footer-links">
+        <div>
+            <h3>Recursos</h3>
+            <a href="#">Creadores</a>
+            <a href="#">Distribuye en Epic Games</a>
+            <a href="#">Carreras</a>
+        </div>
+        <div>
+            <h3>Hecho por Epic Games</h3>
+            <a href="#">Battle Breakers</a>
+            <a href="#">Fortnite</a>
+            <a href="#">Rocket League</a>
+            <a href="#">Unreal Engine</a>
+        </div>
+    </div>
+    <p>© 2026 Epic Games, Inc. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+    const previous = document.querySelector(".carousel-arrow-left");
+    const next = document.querySelector(".carousel-arrow-right");
+    const featured = document.querySelector(".epic-hero");
+
+    previous.addEventListener("click", () => {
+        const cards = [...featured.querySelectorAll(".featured-card")];
+        featured.insertBefore(cards[cards.length - 1], cards[0]);
+    });
+
+    next.addEventListener("click", () => {
+        const cards = [...featured.querySelectorAll(".featured-card")];
+        featured.insertBefore(cards[0], featured.querySelector(".carousel-arrow-right"));
+    });
+</script>
+</body>
+</html>

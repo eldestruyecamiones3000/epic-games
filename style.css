@@ -1,0 +1,325 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --epic-blue: #0078f2;
+    --header-height: 82px;
+}
+
+body {
+    margin: 0;
+    background: #f4f4f4;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    background: #1c1c1c;
+    border-bottom: 1px solid #303030;
+}
+
+.logo {
+    width: 82px;
+    height: var(--header-height);
+    flex: 0 0 82px;
+    display: grid;
+    place-items: center;
+    background: #2b2d7e;
+}
+
+.logo img {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+}
+
+.menu {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.menu ul {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 0;
+    padding: 0 24px;
+    list-style: none;
+}
+
+.menu a {
+    color: #f2f2f2;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.menu li a {
+    position: relative;
+}
+
+.menu li:first-child a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -31px;
+    height: 3px;
+    background: #fff;
+}
+
+.spacer {
+    flex: 1;
+}
+
+.btn {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    padding: 0 16px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.btn-ghost {
+    border: 1px solid #777;
+}
+
+.btn-blue {
+    background: var(--epic-blue);
+}
+
+#globo {
+    width: 58px;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    margin-right: 8px;
+}
+
+#globo img {
+    width: 21px;
+    filter: brightness(0) invert(1);
+}
+
+main {
+    width: 100%;
+    background: #101014;
+}
+
+.epic-hero {
+    position: relative;
+    width: 100%;
+    height: min(660px, calc(100vh - var(--header-height)));
+    min-height: 420px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: hidden;
+}
+
+.featured-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.featured-unreal {
+    background-image: linear-gradient(135deg, #1d2735, #b85c24 58%, #101014);
+}
+
+.featured-fortnite {
+    background-image: url("fortnite-original.jpg");
+    background-size: cover;
+}
+
+.featured-rocket {
+    background-image: url("rocket-league-original.jpg");
+    background-size: auto 155%;
+    background-position: center bottom;
+}
+
+.featured-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .08) 35%, rgba(0, 0, 0, .58));
+}
+
+.featured-card h2 {
+    position: absolute;
+    left: 9%;
+    bottom: 10%;
+    z-index: 1;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+}
+
+.featured-fortnite h2 {
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+.carousel-arrow span {
+    font-size: 58px;
+    line-height: 30px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, .6);
+}
+
+.carousel-arrow-left {
+    left: 18px;
+}
+
+.carousel-arrow-right {
+    right: 18px;
+}
+
+footer {
+    min-height: 260px;
+    padding: 40px 56px 28px;
+    background: #202020;
+    color: #fff;
+}
+
+.footer-brand img {
+    width: 52px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 80px;
+    margin: 26px 0 50px;
+}
+
+.footer-links div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-links h3 {
+    margin: 0 0 8px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.footer-links a {
+    color: #fff;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+footer p {
+    margin: 0;
+    color: #aaa;
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    :root {
+        --header-height: 68px;
+    }
+
+    .logo {
+        width: 68px;
+        flex-basis: 68px;
+    }
+
+    .logo img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .menu ul {
+        gap: 14px;
+        padding: 0 12px;
+    }
+
+    .menu ul li:nth-child(n+4) {
+        display: none;
+    }
+
+    .btn-ghost {
+        display: none;
+    }
+
+    footer {
+        padding: 32px 24px;
+    }
+
+    .footer-links {
+        gap: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu ul li:nth-child(n+3),
+    #globo {
+        display: none;
+    }
+
+    .menu a {
+        font-size: 12px;
+    }
+
+    .btn-blue {
+        margin-right: 8px;
+        padding: 0 10px;
+    }
+
+    .epic-hero {
+        min-height: 360px;
+        height: calc(100vh - var(--header-height));
+    }
+
+    .featured-card h2 {
+        left: 7%;
+        font-size: clamp(20px, 6vw, 34px);
+        letter-spacing: -1px;
+    }
+
+    .featured-fortnite h2 {
+        left: 50%;
+    }
+
+    .carousel-arrow-left {
+        left: 2px;
+    }
+
+    .carousel-arrow-right {
+        right: 2px;
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
